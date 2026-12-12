@@ -307,6 +307,8 @@ jobs:
           git clone --depth 1 -b "$OOT_BRANCH" "$OOT_REPO" oot || \
           git clone --depth 1 "$OOT_REPO" oot
           cd oot
+          sed -i 's/-Wno-enum-int-mismatch//g; s/-Wno-stringop-overread//g' Makefile
+          
           echo "Building $(basename "$OOT_REPO") @ $OOT_BRANCH against prepared kernel..."
           # Most rtl88xxau Makefiles accept KSRC + cross vars
           make -j$(nproc) \
@@ -314,7 +316,7 @@ jobs:
             ARCH=arm64 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             LLVM=1 CC=clang LD=ld.lld \
-            KCFLAGS="-Wno-error" \
+            KCFLAGS="-Wno-error -Wno-unknown-warning-option" \
             
             || { echo "::warning::OOT build failed with LLVM; retrying with default toolchain"; \
                  make -j$(nproc) KSRC="$GITHUB_WORKSPACE/ks/out" ARCH=arm64 || true; }
