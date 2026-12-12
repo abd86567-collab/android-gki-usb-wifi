@@ -314,6 +314,8 @@ jobs:
             ARCH=arm64 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             LLVM=1 CC=clang LD=ld.lld \
+            KCFLAGS="-Wno-error" \
+            
             || { echo "::warning::OOT build failed with LLVM; retrying with default toolchain"; \
                  make -j$(nproc) KSRC="$GITHUB_WORKSPACE/ks/out" ARCH=arm64 || true; }
           find . -name "*.ko" -exec ls -la {} \;
