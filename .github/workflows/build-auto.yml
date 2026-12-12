@@ -252,12 +252,8 @@ jobs:
             rtl88xxau_oot)
               # out-of-tree (RTL8812AU/8814AU/8821AU) - built in a later step.
               # Only mac80211/cfg80211 base is needed here; driver brings the rest.
-              echo "CONFIG_MAC80211=m" >> arch/arm64/configs/gki_defconfig ;;
-                    rtw88_8822cu)
-        printf '%s\n' \
-          CONFIG_WLAN_VENDOR_REALTEK=y \
-          CONFIG_RTW88=m CONFIG_RTW88_CORE=m CONFIG_RTW88_USB=m \
-          CONFIG_RTW88_8822C=m CONFIG_RTW88_8822CU=m >> arch/arm64/configs/gki_defconfig ;;
+              echo "CONFIG_MAC80211=m" >> arch/arm64/configs/gki_defconfig ;;        rtw88_8822cu) printf '%s\n' CONFIG_WLAN_VENDOR_REALTEK=y CONFIG_RTW88=m CONFIG_RTW88_CORE=m CONFIG_RTW88_USB=m CONFIG_RTW88_8822C=m CONFIG_RTW88_8822CU=m >> arch/arm64/configs/gki_defconfig ;;
+              
           
             *)
               echo "::error::Unknown driver $DRIVER"; exit 1 ;;
