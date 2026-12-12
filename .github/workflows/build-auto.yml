@@ -316,11 +316,12 @@ jobs:
             ARCH=arm64 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             LLVM=1 CC=clang LD=ld.lld \
-            KCFLAGS="-Wno-error -Wno-unknown-warning-option" \
+            KCFLAGS="-Wno-error -Wno-unknown-warning-option"
             
             || { echo "::warning::OOT build failed with LLVM; retrying with default toolchain"; \
                  make -j$(nproc) KSRC="$GITHUB_WORKSPACE/ks/out" ARCH=arm64 || true; }
           find . -name "*.ko" -exec ls -la {} \;
+          
 
       - name: Show module_layout CRC
         if: always()
@@ -364,7 +365,8 @@ jobs:
             mt7601u)  DRVNAME=mt7601u;  LEAF=mt7601u.ko;  FW="mediatek/mt7601u.bin"; USBID="148f:7601" ;;
             rt2800usb) DRVNAME=rt2800usb; LEAF=rt2800usb.ko; FW=""; USBID="148f:5370" ;;
             ath9k_htc) DRVNAME=ath9k_htc; LEAF=ath9k_htc.ko; FW="ath9k_htc/htc_9271-1.4.0.fw ath9k_htc/htc_7010-1.4.0.fw"; USBID="0cf3:9271" ;;
-            rtl8xxxu) DRVNAME=rtl8xxxu; LEAF=rtl8xxxu.ko; FW=""; USBID="0bda:8178" ;;
+            rtl8xxxu) DRVNAME=8821cu; LEAF=8821cu.ko; FW=""; USBID="0bda:c811"
+ ;;
                   rtw88_8822cu) DRVNAME=rtw88_8822cu; LEAF=rtw88_8822cu.ko; FW="rtw88/rtw8822c_fw.bin"; USBID="0bda:c812" ;;
                   
             *) echo "packaging: unsupported driver $DRIVER for Magisk zip (in-tree only)"; exit 0 ;;
