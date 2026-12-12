@@ -204,7 +204,7 @@ jobs:
           # Base symbols every path needs
           {
             echo "CONFIG_WLAN=y"
-            echo "CONFIG_CFG80211=m"
+            echo "CONFIG_CFG80211=y"
             echo "CONFIG_USB=y"
           } >> arch/arm64/configs/gki_defconfig
 
@@ -316,9 +316,8 @@ jobs:
             ARCH=arm64 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             LLVM=1 CC=clang LD=ld.lld \
-            KCFLAGS="-Wno-error -Wno-unknown-warning-option"
-            
-            || { echo "::warning::OOT build failed with LLVM; retrying with default toolchain"; \
+            KCFLAGS="-Wno-error -Wno-unknown-warning-option" \
+           || { echo "::warning::OOT build failed with LLVM; retrying with default toolchain"; \
                  make -j$(nproc) KSRC="$GITHUB_WORKSPACE/ks/out" ARCH=arm64 || true; }
           find . -name "*.ko" -exec ls -la {} \;
           
